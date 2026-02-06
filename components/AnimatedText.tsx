@@ -1,33 +1,61 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import clsx from "clsx";
 
 interface AnimatedTextProps {
   text: string;
   className?: string;
+  delay?: number;
 }
 
-const container = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.04 }
-  }
-};
+export function AnimatedText({ text, className, delay = 0 }: AnimatedTextProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
 
-const child = {
-  hidden: { y: 30, opacity: 0 },
-  show: { y: 0, opacity: 1, transition: { duration: 0.6, ease: [0.25, 0.1, 0.25, 1] } }
-};
+  useLayoutEffect(() => {
+    if (!containerRef.current) return;
+    gsap.registerPlugin(ScrollTrigger);
 
-export function AnimatedText({ text, className }: AnimatedTextProps) {
+    const words = containerRef.current.querySelectorAll("span");
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        words,
+        {
+          y: 40,
+          rotationX: 65,
+          opacity: 0,
+          filter: "blur(10px)",
+          transformOrigin: "center bottom"
+        },
+        {
+          y: 0,
+          rotationX: 0,
+          opacity: 1,
+          filter: "blur(0px)",
+          duration: 0.9,
+          ease: "power3.out",
+          stagger: 0.06,
+          delay,
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top 85%"
+          }
+        }
+      );
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, [delay]);
+
   return (
-    <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: true }} className={className}>
+    <div ref={containerRef} className={clsx("flex flex-wrap", className)}>
       {text.split(" ").map((word, index) => (
-        <motion.span key={`${word}-${index}`} variants={child} className="mr-2 inline-block">
+        <span key={`${word}-${index}`} className="mr-2 inline-block">
           {word}
-        </motion.span>
+        </span>
       ))}
-    </motion.div>
+    </div>
   );
 }

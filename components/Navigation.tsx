@@ -1,36 +1,43 @@
 "use client";
 
 import Link from "next/link";
-import { useTheme } from "next-themes";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { MagneticButton } from "./MagneticButton";
+import clsx from "clsx";
+import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
-  { href: "/", label: "Homepage" },
-  { href: "/911", label: "911" },
-  { href: "/taycan", label: "Taycan" },
-  { href: "/cayenne", label: "Cayenne" },
-  { href: "/history", label: "History" },
+  { href: "/", label: "Home" },
+  { href: "/models", label: "Models" },
   { href: "/performance", label: "Performance" },
-  { href: "/pricing", label: "Pricing" },
+  { href: "/configurator", label: "Configurator" },
+  { href: "/history", label: "History" },
   { href: "/experience", label: "Experience" }
 ];
 
 export function Navigation() {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    const handler = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", handler);
+    handler();
+    return () => window.removeEventListener("scroll", handler);
   }, []);
-
-  const isDark = mounted ? theme !== "light" : true;
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="container-screen">
-        <div className="flex items-center justify-between py-6">
-          <Link href="/" className="text-sm uppercase tracking-[0.5em] text-white/80 light:text-black/80">
+        <div
+          className={clsx(
+            "flex items-center justify-between rounded-full border border-white/5 px-6 py-4 transition",
+            scrolled
+              ? "bg-black/60 backdrop-blur-xl light:bg-white/70"
+              : "bg-black/20 backdrop-blur-md light:bg-white/40"
+          )}
+        >
+          <Link href="/" className="text-xs uppercase tracking-[0.6em] text-white/80 light:text-black/80">
             Porsche
           </Link>
           <nav className="hidden items-center gap-6 lg:flex">
@@ -38,21 +45,24 @@ export function Navigation() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-xs uppercase tracking-[0.3em] text-white/70 transition hover:text-white light:text-black/60 light:hover:text-black"
+                className={clsx(
+                  "text-[11px] uppercase tracking-[0.35em] text-white/60 transition hover:text-white",
+                  "light:text-black/60 light:hover:text-black",
+                  pathname === link.href && "text-white light:text-black"
+                )}
               >
                 {link.label}
               </Link>
             ))}
           </nav>
           <div className="flex items-center gap-3">
-            <MagneticButton
-              as="button"
-              type="button"
-              onClick={() => setTheme(isDark ? "light" : "dark")}
-              className="glass-panel rounded-full px-4 py-2 text-xs uppercase tracking-[0.3em] text-white/90 light:text-black/80"
+            <Link
+              href="/configurator"
+              className="hidden rounded-full border border-white/20 px-4 py-2 text-[11px] uppercase tracking-[0.35em] text-white/80 transition hover:border-white/40 hover:bg-white/10 light:border-black/20 light:text-black/70 light:hover:border-black/40 light:hover:bg-black/10 md:inline-flex"
             >
-              {isDark ? "Light" : "Dark"} Mode
-            </MagneticButton>
+              Build
+            </Link>
+            <ThemeToggle />
           </div>
         </div>
       </div>

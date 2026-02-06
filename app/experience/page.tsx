@@ -16,6 +16,21 @@ const experiences = [
   }
 ];
 
+const programs = [
+  {
+    title: "Design studio",
+    detail: "Access to Porsche Design Studio resources, bespoke materials, and limited-edition collaborations."
+  },
+  {
+    title: "Heritage vault",
+    detail: "Archive preview, heritage drives, and collector-level storytelling experiences."
+  },
+  {
+    title: "Performance lab",
+    detail: "Telemetry coaching, track analytics, and driving simulations for owners."
+  }
+];
+
 export default function ExperiencePage() {
   return (
     <main>
@@ -24,9 +39,9 @@ export default function ExperiencePage() {
           <SectionHeading
             eyebrow="About / Experience"
             title="Luxury ownership beyond the drive"
-            description="A holistic Porsche journey blending digital craftsmanship, bespoke support, and unforgettable experiences."
+            description="A holistic Porsche journey blending digital craftsmanship, bespoke support, and unforgettable experiences." 
           />
-          <div className="glass-panel rounded-3xl p-8">
+          <div className="glass-panel rounded-[32px] p-8">
             <p className="text-xs uppercase tracking-[0.4em] text-white/60 light:text-black/60">Membership</p>
             <p className="mt-4 text-3xl font-display text-white light:text-porsche-night">Porsche Privé</p>
             <p className="mt-3 text-sm text-white/70 light:text-black/70">
@@ -40,7 +55,18 @@ export default function ExperiencePage() {
       <section className="section-padding">
         <div className="container-screen grid gap-6 md:grid-cols-3">
           {experiences.map((item) => (
-            <div key={item.title} className="glass-panel rounded-3xl p-6">
+            <div key={item.title} className="glass-panel rounded-[32px] p-6">
+              <p className="text-xs uppercase tracking-[0.4em] text-white/60 light:text-black/60">{item.title}</p>
+              <p className="mt-4 text-lg text-white/80 light:text-black/80">{item.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section-padding">
+        <div className="container-screen grid gap-6 md:grid-cols-3">
+          {programs.map((item) => (
+            <div key={item.title} className="glass-panel rounded-[32px] p-6">
               <p className="text-xs uppercase tracking-[0.4em] text-white/60 light:text-black/60">{item.title}</p>
               <p className="mt-4 text-lg text-white/80 light:text-black/80">{item.detail}</p>
             </div>
