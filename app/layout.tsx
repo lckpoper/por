@@ -7,6 +7,7 @@ import { Footer } from "../components/Footer";
 import { PageTransition } from "../components/PageTransition";
 import { SmoothScroll } from "../components/SmoothScroll";
 import { IntroLoader } from "../components/IntroLoader";
+import { AnimationProvider } from "../components/motion/AnimationProvider";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
 const cinzel = Cinzel({ subsets: ["latin"], variable: "--font-display" });
@@ -22,12 +23,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className={`${inter.variable} ${cinzel.variable} smooth-transition`}
       >
         <ThemeProvider>
-          <SmoothScroll>
-            <IntroLoader />
-            <Navigation />
-            <PageTransition>{children}</PageTransition>
-            <Footer />
-          </SmoothScroll>
+          <AnimationProvider>
+            <SmoothScroll>
+              <IntroLoader />
+              <Navigation />
+              <PageTransition>{children}</PageTransition>
+              <Footer />
+            </SmoothScroll>
+          </AnimationProvider>
         </ThemeProvider>
       </body>
     </html>
